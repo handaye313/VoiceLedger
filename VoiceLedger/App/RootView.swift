@@ -4,7 +4,6 @@ import SwiftData
 struct RootView: View {
     @Environment(\.modelContext) private var modelContext
     @State private var appState = AppState()
-    @State private var backgroundAnimation = BackgroundAnimationState()
     @State private var didSeed = false
 
     var body: some View {
@@ -25,7 +24,6 @@ struct RootView: View {
 
             GlassTabBar(selection: $appState.selectedTab)
         }
-        .environment(backgroundAnimation)
         .task {
             guard !didSeed else { return }
             didSeed = true

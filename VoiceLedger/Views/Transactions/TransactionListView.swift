@@ -35,7 +35,6 @@ struct TransactionListView: View {
         }
         .sheet(item: $selectedTransaction) { transaction in
             TransactionDetailView(transaction: transaction)
-                .pausesBackgroundAnimation()
         }
     }
 

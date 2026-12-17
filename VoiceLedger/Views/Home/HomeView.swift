@@ -57,7 +57,6 @@ struct HomeView: View {
                 onCancel: viewModel.cancelConfirmation,
                 onConfirm: viewModel.confirmDrafts
             )
-            .pausesBackgroundAnimation()
         }
         .alert(alertKind == .error ? "记账失败" : "需要授权", isPresented: $isShowingAlert) {
             if alertKind == .permission {
@@ -145,7 +144,6 @@ private struct SettingsButton: View {
         .accessibilityLabel("设置")
         .sheet(isPresented: $showSettings) {
             SettingsView()
-                .pausesBackgroundAnimation()
         }
     }
 }

@@ -1,0 +1,435 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voice Ledger — 账单明细</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'prism-lavender': '#DFE0FF',
+        'prism-blush': '#FFDAD3',
+        'prism-mint': '#BEFFDC',
+        'light-primary': '#1F31CE',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#3E4FE6',
+        'light-on-primary-container': '#DBDDFF',
+        'light-secondary': '#006C4A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#83F9C2',
+        'light-on-secondary-container': '#00734F',
+        'light-tertiary': '#961400',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B92E16',
+        'light-on-tertiary-container': '#FFD6CE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FC',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F8F9FC',
+        'light-surface-dim': '#D9DADD',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3F6',
+        'light-surface-container': '#EDEEF1',
+        'light-surface-container-high': '#E7E8EB',
+        'light-surface-container-highest': '#E1E2E5',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E2E1F4',
+        'light-on-surface-variant': '#454655',
+        'light-outline': '#757687',
+        'light-outline-variant': '#C5C5D8',
+        'light-inverse-surface': '#2E3133',
+        'light-inverse-on-surface': '#F0F1F4',
+        'light-inverse-primary': '#BDC2FF',
+        'dark-primary': '#BDC2FF',
+        'dark-on-primary': '#00149F',
+        'dark-primary-container': '#3E4FE6',
+        'dark-on-primary-container': '#DBDDFF',
+        'dark-secondary': '#66DCA7',
+        'dark-on-secondary': '#003824',
+        'dark-secondary-container': '#22A474',
+        'dark-on-secondary-container': '#002114',
+        'dark-tertiary': '#FFB4A5',
+        'dark-on-tertiary': '#650A00',
+        'dark-tertiary-container': '#B92E16',
+        'dark-on-tertiary-container': '#FFD6CE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111416',
+        'dark-on-background': '#E1E2E5',
+        'dark-surface': '#111416',
+        'dark-surface-dim': '#111416',
+        'dark-surface-bright': '#37393C',
+        'dark-surface-container-lowest': '#0C0F11',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#282A2D',
+        'dark-surface-container-highest': '#323537',
+        'dark-on-surface': '#E1E2E5',
+        'dark-surface-variant': '#454655',
+        'dark-on-surface-variant': '#C5C5D8',
+        'dark-outline': '#8F8FA1',
+        'dark-outline-variant': '#454655',
+        'dark-inverse-surface': '#E1E2E5',
+        'dark-inverse-on-surface': '#2E3133',
+        'dark-inverse-primary': '#394AE2',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        '2xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Noto Sans SC"', 'sans-serif'],
+        'body': ['"Noto Sans SC"', 'sans-serif'],
+        'label': ['"Noto Sans SC"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+        'orb-breathe': '2800ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'orb-breathe': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'orb-breathe': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Outfit:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    .prism-canvas {
+      background-color: #F8F9FC;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(223, 224, 255, 0.92) 0%, transparent 46%),
+        radial-gradient(circle at 88% 18%, rgba(255, 218, 211, 0.72) 0%, transparent 42%),
+        radial-gradient(circle at 82% 76%, rgba(190, 255, 220, 0.52) 0%, transparent 48%),
+        radial-gradient(circle at 18% 82%, rgba(223, 224, 255, 0.75) 0%, transparent 46%);
+    }
+
+    .glass-pillow-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.46));
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow:
+        0 14px 32px -10px rgba(31, 49, 206, 0.09),
+        inset 0 1px 1px rgba(255, 255, 255, 0.96);
+    }
+
+    .liquid-glass-surface {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.44));
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 8px 20px -6px rgba(31, 49, 206, 0.1),
+        inset 0 1px 1px rgba(255, 255, 255, 0.98);
+    }
+
+    .glass-dock {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 16px 36px -8px rgba(31, 49, 206, 0.14),
+        inset 0 1px 1px rgba(255, 255, 255, 0.96);
+    }
+
+    .glass-tab-active {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(223, 224, 255, 0.75));
+      box-shadow:
+        0 4px 12px -2px rgba(31, 49, 206, 0.14),
+        inset 0 1px 1px rgba(255, 255, 255, 1);
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased selection:bg-prism-lavender selection:text-light-primary">
+  <div class="prism-canvas min-h-[884px] w-full max-w-[390px] mx-auto relative flex flex-col justify-between px-page-margin pt-gutter-xl pb-gutter-xl overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="relative z-10 flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">账单明细</h1>
+        <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2026年12月 · 共 42 笔</p>
+      </div>
+
+      <!-- Month Switcher Glass Pill -->
+      <!-- COMPONENT: button-with-icon -->
+      <button id="month-switch-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="liquid-glass-surface inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full text-light-on-surface transition-transform duration-state-change ease-state-change hover:scale-[1.02] active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">calendar_month</span>
+        <span id="month-label" class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">2026/12</span>
+        <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex-1 flex flex-col gap-gutter-lg pt-gutter-lg pb-gutter-xl">
+
+      <!-- Monthly Summary Glass Strip -->
+      <!-- COMPONENT: card-elevated -->
+      <section aria-label="本月汇总">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="glass-pillow-card rounded-xl p-gutter-lg grid grid-cols-3 gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">本月收入</span>
+            <span class="font-headline text-title-md tabular-nums text-light-secondary" data-design-text-token="title-md">¥8,500.00</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">本月支出</span>
+            <span class="font-headline text-title-md tabular-nums text-light-tertiary" data-design-text-token="title-md">¥3,286.50</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">本月结余</span>
+            <span class="font-headline text-title-md tabular-nums text-light-primary" data-design-text-token="title-md">¥5,213.50</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Segmented Glass Filter Tabs -->
+      <section aria-label="收支筛选" class="flex justify-center">
+        <!-- COMPONENT: tabs-horizontal -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+          <div role="tablist" aria-label="账单类型筛选" class="glass-dock w-full grid grid-cols-3 gap-gutter-xs p-gutter-xs rounded-full">
+            <button role="tab" id="filter-all" data-filter="all" aria-selected="true" tabindex="0" class="filter-tab glass-tab-active py-gutter-sm rounded-full text-light-primary transition-transform duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">全部</span>
+            </button>
+            <button role="tab" id="filter-expense" data-filter="expense" aria-selected="false" tabindex="-1" class="filter-tab py-gutter-sm rounded-full text-light-on-surface-variant transition-transform duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">支出</span>
+            </button>
+            <button role="tab" id="filter-income" data-filter="income" aria-selected="false" tabindex="-1" class="filter-tab py-gutter-sm rounded-full text-light-on-surface-variant transition-transform duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">收入</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Timeline Grouped by Date -->
+      <section aria-label="账单时间轴" class="flex flex-col gap-gutter-lg">
+
+        <!-- Date Group: 2026年12月03日 -->
+        <div class="date-group flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between px-gutter-xs">
+            <h2 class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">2026年12月03日 · 今天</h2>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">支 ¥168.00</span>
+          </div>
+
+          <!-- COMPONENT: card-elevated -->
+          <div data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="glass-pillow-card rounded-xl p-gutter-sm flex flex-col gap-gutter-xs">
+            <!-- Row 1 -->
+            <a href="#detail-1" data-type="expense" class="ledger-row flex items-center justify-between gap-gutter-md p-gutter-sm rounded-DEFAULT hover:bg-light-surface-bright/50 transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-md">
+                <span class="w-10 h-10 rounded-full bg-light-tertiary-container/20 text-light-tertiary inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">restaurant</span>
+                </span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">餐饮</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">12:18</span>
+                  </div>
+                  <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">公司楼下午餐 · 微信</p>
+                </div>
+              </div>
+              <span class="font-headline text-title-md tabular-nums text-light-tertiary shrink-0" data-design-text-token="title-md">-35.00</span>
+            </a>
+
+            <!-- Row 2 -->
+            <a href="#detail-2" data-type="expense" class="ledger-row flex items-center justify-between gap-gutter-md p-gutter-sm rounded-DEFAULT hover:bg-light-surface-bright/50 transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-md">
+                <span class="w-10 h-10 rounded-full bg-light-primary-container/15 text-light-primary inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">directions_subway</span>
+                </span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">交通</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">08:42</span>
+                  </div>
+                  <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">早高峰地铁通勤</p>
+                </div>
+              </div>
+              <span class="font-headline text-title-md tabular-nums text-light-tertiary shrink-0" data-design-text-token="title-md">-6.00</span>
+            </a>
+
+            <!-- Row 3 -->
+            <a href="#detail-3" data-type="expense" class="ledger-row flex items-center justify-between gap-gutter-md p-gutter-sm rounded-DEFAULT hover:bg-light-surface-bright/50 transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-md">
+                <span class="w-10 h-10 rounded-full bg-light-tertiary-container/20 text-light-tertiary inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+                </span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">日用品</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">08:15</span>
+                  </div>
+                  <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">便利店咖啡与纸巾</p>
+                </div>
+              </div>
+              <span class="font-headline text-title-md tabular-nums text-light-tertiary shrink-0" data-design-text-token="title-md">-127.00</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Date Group: 2026年12月02日 -->
+        <div class="date-group flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between px-gutter-xs">
+            <h2 class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">2026年12月02日 · 昨天</h2>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">收 ¥8,500 · 支 ¥268</span>
+          </div>
+
+          <!-- COMPONENT: card-elevated -->
+          <div data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="glass-pillow-card rounded-xl p-gutter-sm flex flex-col gap-gutter-xs">
+            <!-- Row 4 (Income) -->
+            <a href="#detail-4" data-type="income" class="ledger-row flex items-center justify-between gap-gutter-md p-gutter-sm rounded-DEFAULT hover:bg-light-surface-bright/50 transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-md">
+                <span class="w-10 h-10 rounded-full bg-light-secondary-container/50 text-light-secondary inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+                </span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">工资</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">10:00</span>
+                  </div>
+                  <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">11月薪资入账 · 银行卡</p>
+                </div>
+              </div>
+              <span class="font-headline text-title-md tabular-nums text-light-secondary shrink-0" data-design-text-token="title-md">+8,500.00</span>
+            </a>
+
+            <!-- Row 5 (Expense) -->
+            <a href="#detail-5" data-type="expense" class="ledger-row flex items-center justify-between gap-gutter-md p-gutter-sm rounded-DEFAULT hover:bg-light-surface-bright/50 transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-md">
+                <span class="w-10 h-10 rounded-full bg-light-tertiary-container/20 text-light-tertiary inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_fire_department</span>
+                </span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">餐饮</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">19:00</span>
+                  </div>
+                  <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">和朋友吃火锅 · 微信</p>
+                </div>
+              </div>
+              <span class="font-headline text-title-md tabular-nums text-light-tertiary shrink-0" data-design-text-token="title-md">-268.00</span>
+            </a>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- Bottom 2-Tab Floating Capsule Glass Dock (Identical Shell to Home) -->
+    <nav aria-label="主导航" class="relative z-20 flex justify-center">
+      <!-- COMPONENT: tabs-with-icon -->
+      <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+        <div role="tablist" aria-label="主导航" class="glass-dock inline-flex items-center gap-gutter-xs p-gutter-xs rounded-full">
+          <button role="tab" id="tab-home" aria-selected="false" aria-controls="panel-home" tabindex="-1" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-sm rounded-full text-light-on-surface-variant transition-transform duration-state-change ease-state-change hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">graphic_eq</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">首页</span>
+          </button>
+          <button role="tab" id="tab-ledger" aria-selected="true" aria-controls="panel-ledger" tabindex="0" class="glass-tab-active inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-sm rounded-full text-light-primary transition-transform duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">receipt_long</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">明细</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.filter-tab');
+      const rows = document.querySelectorAll('.ledger-row');
+      const groups = document.querySelectorAll('.date-group');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const filter = tab.getAttribute('data-filter');
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.setAttribute('tabindex', active ? '0' : '-1');
+            t.classList.toggle('glass-tab-active', active);
+            t.classList.toggle('text-light-primary', active);
+            t.classList.toggle('text-light-on-surface-variant', !active);
+          });
+
+          rows.forEach((row) => {
+            const type = row.getAttribute('data-type');
+            const show = filter === 'all' || type === filter;
+            row.classList.toggle('hidden', !show);
+            row.classList.toggle('flex', show);
+          });
+
+          groups.forEach((group) => {
+            const visibleRows = group.querySelectorAll('.ledger-row:not(.hidden)');
+            group.classList.toggle('hidden', visibleRows.length === 0);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

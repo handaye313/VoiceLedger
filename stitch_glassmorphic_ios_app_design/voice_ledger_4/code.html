@@ -1,0 +1,371 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voice Ledger — 设置</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'prism-lavender': '#DFE0FF',
+        'prism-blush': '#FFDAD3',
+        'prism-mint': '#BEFFDC',
+        'light-primary': '#1F31CE',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#3E4FE6',
+        'light-on-primary-container': '#DBDDFF',
+        'light-secondary': '#006C4A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#83F9C2',
+        'light-on-secondary-container': '#00734F',
+        'light-tertiary': '#961400',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B92E16',
+        'light-on-tertiary-container': '#FFD6CE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FC',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F8F9FC',
+        'light-surface-dim': '#D9DADD',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3F6',
+        'light-surface-container': '#EDEEF1',
+        'light-surface-container-high': '#E7E8EB',
+        'light-surface-container-highest': '#E1E2E5',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E2E1F4',
+        'light-on-surface-variant': '#454655',
+        'light-outline': '#757687',
+        'light-outline-variant': '#C5C5D8',
+        'light-inverse-surface': '#2E3133',
+        'light-inverse-on-surface': '#F0F1F4',
+        'light-inverse-primary': '#BDC2FF',
+        'dark-primary': '#BDC2FF',
+        'dark-on-primary': '#00149F',
+        'dark-primary-container': '#3E4FE6',
+        'dark-on-primary-container': '#DBDDFF',
+        'dark-secondary': '#66DCA7',
+        'dark-on-secondary': '#003824',
+        'dark-secondary-container': '#22A474',
+        'dark-on-secondary-container': '#002114',
+        'dark-tertiary': '#FFB4A5',
+        'dark-on-tertiary': '#650A00',
+        'dark-tertiary-container': '#B92E16',
+        'dark-on-tertiary-container': '#FFD6CE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111416',
+        'dark-on-background': '#E1E2E5',
+        'dark-surface': '#111416',
+        'dark-surface-dim': '#111416',
+        'dark-surface-bright': '#37393C',
+        'dark-surface-container-lowest': '#0C0F11',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#282A2D',
+        'dark-surface-container-highest': '#323537',
+        'dark-on-surface': '#E1E2E5',
+        'dark-surface-variant': '#454655',
+        'dark-on-surface-variant': '#C5C5D8',
+        'dark-outline': '#8F8FA1',
+        'dark-outline-variant': '#454655',
+        'dark-inverse-surface': '#E1E2E5',
+        'dark-inverse-on-surface': '#2E3133',
+        'dark-inverse-primary': '#394AE2',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        '2xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Noto Sans SC"', 'sans-serif'],
+        'body': ['"Noto Sans SC"', 'sans-serif'],
+        'label': ['"Noto Sans SC"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+        'orb-breathe': '2800ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'orb-breathe': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'orb-breathe': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Outfit:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    .prism-canvas {
+      background-color: #F8F9FC;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(223, 224, 255, 0.92) 0%, transparent 46%),
+        radial-gradient(circle at 88% 18%, rgba(255, 218, 211, 0.72) 0%, transparent 42%),
+        radial-gradient(circle at 82% 76%, rgba(190, 255, 220, 0.52) 0%, transparent 48%),
+        radial-gradient(circle at 18% 82%, rgba(223, 224, 255, 0.75) 0%, transparent 46%);
+    }
+
+    .glass-pillow-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.46));
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow:
+        0 14px 32px -10px rgba(31, 49, 206, 0.09),
+        inset 0 1px 1px rgba(255, 255, 255, 0.96);
+    }
+
+    .liquid-glass-surface {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.44));
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 8px 20px -6px rgba(31, 49, 206, 0.1),
+        inset 0 1px 1px rgba(255, 255, 255, 0.98);
+    }
+
+    .liquid-glass-primary {
+      background: linear-gradient(135deg, rgba(62, 79, 230, 0.88), rgba(31, 49, 206, 0.94));
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow:
+        0 12px 28px -6px rgba(31, 49, 206, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.65),
+        inset 0 -2px 6px rgba(0, 14, 159, 0.25);
+    }
+
+    .glass-input-well {
+      background: linear-gradient(180deg, rgba(242, 243, 248, 0.68) 0%, rgba(255, 255, 255, 0.72) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        inset 0 2px 6px rgba(31, 49, 206, 0.06),
+        0 2px 8px -4px rgba(31, 49, 206, 0.08);
+      transition: background 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+    }
+
+    .glass-input-well:focus-within {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(62, 79, 230, 0.45);
+      box-shadow:
+        0 0 0 3px rgba(62, 79, 230, 0.12),
+        0 4px 12px -4px rgba(31, 49, 206, 0.12);
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased selection:bg-prism-lavender selection:text-light-primary">
+  <div class="prism-canvas min-h-[884px] w-full max-w-[390px] mx-auto relative flex flex-col justify-between px-page-margin pt-gutter-xl pb-gutter-xl overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="relative z-10 flex items-center justify-between gap-gutter-md">
+      <!-- COMPONENT: button-icon -->
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="返回首页" class="liquid-glass-surface w-11 h-11 inline-flex items-center justify-center rounded-full text-light-on-surface transition-transform duration-state-change ease-state-change hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+      </button>
+
+      <h1 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">设置</h1>
+
+      <div class="w-11 h-11" aria-hidden="true"></div>
+    </header>
+
+    <!-- Main Settings Sections -->
+    <main class="relative z-10 flex-1 flex flex-col gap-gutter-lg pt-gutter-lg pb-gutter-xl">
+
+      <!-- Section 1: AI 模型配置 -->
+      <section aria-label="AI 模型配置" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <h2 class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">AI 模型配置（OpenAI 兼容）</h2>
+          <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">Keychain 安全存储</span>
+        </div>
+
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="glass-pillow-card rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="api-base-url" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">API Base URL</label>
+            <div class="glass-input-well rounded-DEFAULT px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-primary shrink-0" aria-hidden="true">link</span>
+              <input id="api-base-url" type="url" value="https://api.openai.com/v1" class="w-full bg-transparent border-0 p-0 font-mono text-mono-sm text-light-on-surface focus:ring-0 focus:outline-none">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="api-key" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">API Key</label>
+            <div class="glass-input-well rounded-DEFAULT px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-primary shrink-0" aria-hidden="true">key</span>
+              <input id="api-key" type="password" value="sk-proj-••••••••••••••••" class="w-full bg-transparent border-0 p-0 font-mono text-mono-sm text-light-on-surface focus:ring-0 focus:outline-none">
+              <button id="toggle-key-btn" type="button" aria-label="显示或隐藏 API Key" class="text-light-on-surface-variant hover:text-light-primary transition-colors shrink-0 inline-flex items-center">
+                <span id="toggle-key-icon" class="material-symbols-outlined text-[18px]">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="model-name" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Model Name</label>
+              <div class="glass-input-well rounded-DEFAULT px-gutter-md py-gutter-sm flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-[16px] text-light-primary shrink-0" aria-hidden="true">neurology</span>
+                <input id="model-name" type="text" value="gpt-4o-mini" class="w-full bg-transparent border-0 p-0 font-mono text-mono-sm text-light-on-surface focus:ring-0 focus:outline-none">
+              </div>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="model-temp" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Temperature / 超时</label>
+              <div class="glass-input-well rounded-DEFAULT px-gutter-md py-gutter-sm flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-[16px] text-light-primary shrink-0" aria-hidden="true">speed</span>
+                <input id="model-temp" type="text" value="0.1 · 15s" class="w-full bg-transparent border-0 p-0 font-mono text-mono-sm text-light-on-surface tabular-nums focus:ring-0 focus:outline-none">
+              </div>
+            </div>
+          </div>
+
+          <p id="test-status" class="hidden font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">连接成功 · 延迟 312ms</p>
+
+          <footer class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+            <button id="test-conn-btn" type="button" class="liquid-glass-surface inline-flex items-center justify-center gap-gutter-xs py-gutter-sm rounded-full text-light-on-surface transition-transform duration-state-change ease-state-change active:scale-95">
+              <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">bolt</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">测试连接</span>
+            </button>
+
+            <button id="save-config-btn" type="button" class="liquid-glass-primary inline-flex items-center justify-center gap-gutter-xs py-gutter-sm rounded-full text-light-on-primary transition-transform duration-state-change ease-state-change active:scale-95">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">保存配置</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Section 2: 账单分类管理 -->
+      <section aria-label="分类管理" class="flex flex-col gap-gutter-sm">
+        <h2 class="font-label text-label-sm text-light-on-surface-variant px-gutter-xs" data-design-text-token="label-sm">分类管理</h2>
+
+        <!-- COMPONENT: card-interactive -->
+        <a href="#categories" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="glass-pillow-card rounded-xl p-gutter-lg flex items-center justify-between gap-gutter-md transition-transform duration-state-change ease-state-change hover:scale-[1.01] active:scale-[0.98]">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">预置收支分类</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">支出 11 类（餐饮/交通/购物等） · 收入 6 类</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </a>
+      </section>
+
+      <!-- Section 3: 本地数据管理 -->
+      <section aria-label="数据管理" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <h2 class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">本地数据管理</h2>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">SwiftData · 42 笔</span>
+        </div>
+
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="glass-pillow-card rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" class="liquid-glass-surface inline-flex items-center justify-center gap-gutter-xs py-gutter-sm rounded-full text-light-on-surface transition-transform duration-state-change ease-state-change active:scale-95">
+              <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">table_view</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">导出 CSV</span>
+            </button>
+            <button type="button" class="liquid-glass-surface inline-flex items-center justify-center gap-gutter-xs py-gutter-sm rounded-full text-light-on-surface transition-transform duration-state-change ease-state-change active:scale-95">
+              <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">data_object</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">导出 JSON</span>
+            </button>
+          </div>
+
+          <button type="button" class="w-full py-gutter-sm rounded-full bg-light-error-container/50 text-light-error font-label text-label-lg transition-transform duration-state-change ease-state-change active:scale-95">
+            <span data-design-text-token="label-lg">清空全部本地账单</span>
+          </button>
+        </article>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const testBtn = document.getElementById('test-conn-btn');
+      const testStatus = document.getElementById('test-status');
+      const apiKeyInput = document.getElementById('api-key');
+      const toggleKeyBtn = document.getElementById('toggle-key-btn');
+      const toggleKeyIcon = document.getElementById('toggle-key-icon');
+
+      if (toggleKeyBtn && apiKeyInput) {
+        toggleKeyBtn.addEventListener('click', () => {
+          const isPassword = apiKeyInput.type === 'password';
+          apiKeyInput.type = isPassword ? 'text' : 'password';
+          toggleKeyIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+        });
+      }
+
+      testBtn.addEventListener('click', () => {
+        testStatus.classList.remove('hidden');
+        testStatus.textContent = '正在测试模型连接…';
+        setTimeout(() => {
+          testStatus.textContent = '连接成功 · 模型 gpt-4o-mini 响应正常 (312ms)';
+        }, 450);
+      });
+    })();
+  </script>
+
+
+</body></html>

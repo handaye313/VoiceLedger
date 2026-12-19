@@ -136,7 +136,7 @@ struct TransactionEditView: View {
             Divider().opacity(0.4)
             fieldRow("备注", text: $remark, placeholder: "可选")
         }
-        .glassCard(padding: 16, cornerRadius: 22, useMaterial: false)
+        .glassCard(padding: 16, cornerRadius: 22)
     }
 
     private func fieldTitle(_ title: String) -> some View {

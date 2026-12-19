@@ -3,7 +3,8 @@ import SwiftUI
 /// AI 汇总页底部的按住说话胶囊按钮。
 struct SummaryRecordButton: View {
     let phase: AISummaryViewModel.Phase
-    let levels: [CGFloat]
+    /// 直接读取录音服务，音量刷新只影响按钮本身，不让整个问答页重算。
+    let audio: AudioRecordingService
     var onPress: () -> Void
     var onRelease: () -> Void
 
@@ -24,7 +25,7 @@ struct SummaryRecordButton: View {
     var body: some View {
         HStack(spacing: 10) {
             if isRecording {
-                WaveformView(levels: levels, barCount: 14, tint: Theme.primary, barHeight: 20)
+                WaveformView(levels: audio.levels, barCount: 14, tint: Theme.primary, barHeight: 20)
                     .frame(width: 120)
             } else if isBusy {
                 ProgressView()
@@ -41,14 +42,8 @@ struct SummaryRecordButton: View {
         }
         .padding(.horizontal, 28)
         .padding(.vertical, 14)
-        .background(.ultraThinMaterial, in: Capsule())
-        .overlay(Capsule().strokeBorder(.white.opacity(0.45), lineWidth: 1))
-        .shadow(
-            color: Theme.primary.opacity(isRecording ? 0.28 : 0.12),
-            radius: isRecording ? 22 : 14,
-            x: 0,
-            y: 8
-        )
+        .background(Theme.primary.opacity(isRecording ? 0.1 : 0), in: Capsule())
+        .floatingGlass(in: Capsule())
         .scaleEffect(isPressing && isRecording ? 0.96 : 1)
         .animation(.easeOut(duration: 0.12), value: isPressing)
         .opacity(isBusy ? 0.85 : 1)

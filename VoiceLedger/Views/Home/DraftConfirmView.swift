@@ -117,7 +117,7 @@ struct DraftConfirmView: View {
                     .foregroundStyle(Theme.surfaceText)
             }
         }
-        .glassCard(padding: 16, cornerRadius: 22, useMaterial: false)
+        .glassCard(padding: 16, cornerRadius: 22)
         .onChange(of: draft.wrappedValue.type) { _, newType in
             let available = categories.filter { $0.type == newType }
             if !available.contains(where: { $0.name == draft.wrappedValue.categoryName }) {

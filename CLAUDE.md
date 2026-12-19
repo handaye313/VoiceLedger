@@ -77,6 +77,11 @@ xcodebuild -project VoiceLedger.xcodeproj -scheme VoiceLedger \
 - 语义色：结余/主操作 = 钴紫 `#1F31CE`；收入 = 翠绿 `#006C4A`；支出 = 朱红 `#961400`；底色 `#F8F9FC`。深色模式 token 见设计系统。
 - 金额统一 `¥` 前缀、两位小数、等宽数字（tabular-nums）。
 - 需要同时适配深色模式，动效遵循设计系统中的时长与缓动曲线（按压 scale 0.96、语音球呼吸动画等）。
+- 渲染性能约定（iOS 26）：
+  - 实时模糊只用于导航层和悬浮控件：底部导航用原生 `TabView`，悬浮按钮、提示条用 `floatingGlass(in:)`（Liquid Glass）。内容卡片一律用 `glassCard()`，只有半透明填充和描边，不做模糊、不加阴影。
+  - 不在背景或大面积玻璃上使用 `repeatForever` 等常驻动画；需要呼吸感时用 SF Symbol 的 `.symbolEffect`。
+  - 高频状态（如录音音量 `audio.levels`）只在用到它的子视图里读取，避免整页 body 重算。
+  - 弹窗内容不要自带 `@Query` 全量查询，所需数据由调用方传入，或用 `fetchCount` 等按需查询。
 
 ## 开发范围红线
 

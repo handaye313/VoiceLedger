@@ -1,41 +1,42 @@
 import SwiftUI
 import SwiftData
 
+/// 当前选中的账单。单独放在一个可观察对象里：
+/// 行点击只「写入」它，列表 body 从不「读取」它，所以点开详情时整页不会重算，
+/// 只有挂载弹窗的 `DetailSheetHost` 会刷新。
+@MainActor
+@Observable
+final class TransactionSelection {
+    var transaction: LedgerTransaction?
+}
+
 struct TransactionListView: View {
     @Query(sort: \LedgerTransaction.transactionTime, order: .reverse)
     private var transactions: [LedgerTransaction]
     @Query(sort: \Category.sort) private var categories: [Category]
 
     @State private var viewModel = TransactionViewModel()
-    @State private var selectedTransaction: LedgerTransaction?
-
-    private var filtered: [LedgerTransaction] {
-        viewModel.filteredTransactions(transactions)
-    }
-
-    private var groups: [DayGroup] {
-        viewModel.groups(transactions)
-    }
-
-    private var summary: PeriodSummary {
-        viewModel.summary(transactions)
-    }
+    @State private var selection = TransactionSelection()
 
     var body: some View {
+        // 每次渲染只聚合一次，供汇总卡片与列表共用。
+        let groups = viewModel.groups(transactions)
+        let summary = viewModel.summary(transactions)
+        let icons = CategoryIconLookup(categories)
+
         ScrollView(showsIndicators: false) {
             VStack(spacing: 18) {
                 header
-                summaryCard
+                summaryCard(summary)
                 filterRow
-                content
+                content(groups: groups, icons: icons)
             }
             .padding(.horizontal, Theme.pageMargin)
             .padding(.top, 12)
-            .padding(.bottom, 140)
+            // 系统标签栏会自动加入安全区，这里只留出与内容的间距。
+            .padding(.bottom, 24)
         }
-        .sheet(item: $selectedTransaction) { transaction in
-            TransactionDetailView(transaction: transaction)
-        }
+        .modifier(DetailSheetHost(selection: selection, icons: icons))
     }
 
     private var header: some View {
@@ -81,14 +82,12 @@ struct TransactionListView: View {
                 }
                 .buttonStyle(PressableButtonStyle())
             }
-            .padding(.horizontal, 4)
-            .padding(.vertical, 4)
-            .background(.ultraThinMaterial, in: Capsule())
-            .overlay(Capsule().strokeBorder(.white.opacity(0.45), lineWidth: 1))
+            .padding(4)
+            .floatingGlass(in: Capsule())
         }
     }
 
-    private var summaryCard: some View {
+    private func summaryCard(_ summary: PeriodSummary) -> some View {
         HStack(spacing: 0) {
             summaryColumn(title: "收入", amount: summary.income, tint: Theme.income)
             Divider().frame(height: 36)
@@ -118,38 +117,23 @@ struct TransactionListView: View {
         .frame(maxWidth: .infinity)
     }
 
+    /// iOS 26 原生分段控件：系统 Liquid Glass 样式，替代多层自绘材质胶囊。
     private var filterRow: some View {
-        HStack(spacing: 8) {
-            ForEach(TransactionFilter.allCases) { filter in
-                Button {
-                    withAnimation(.easeOut(duration: 0.15)) {
-                        viewModel.filter = filter
-                    }
-                } label: {
-                    Text(filter.title)
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(viewModel.filter == filter ? Theme.primary : Theme.secondaryText)
-                        .padding(.horizontal, 18)
-                        .padding(.vertical, 8)
-                        .background {
-                            if viewModel.filter == filter {
-                                Capsule().fill(.ultraThinMaterial)
-                                    .overlay(Capsule().strokeBorder(.white.opacity(0.5), lineWidth: 1))
-                            }
-                        }
-                        .contentShape(Capsule())
+        HStack {
+            Picker("筛选", selection: $viewModel.filter.animation(.easeOut(duration: 0.15))) {
+                ForEach(TransactionFilter.allCases) { filter in
+                    Text(filter.title).tag(filter)
                 }
-                .buttonStyle(PressableButtonStyle())
             }
+            .pickerStyle(.segmented)
+            .frame(maxWidth: 240)
+
             Spacer()
         }
-        .padding(4)
-        .background(.ultraThinMaterial, in: Capsule())
-        .overlay(Capsule().strokeBorder(.white.opacity(0.35), lineWidth: 1))
     }
 
     @ViewBuilder
-    private var content: some View {
+    private func content(groups: [DayGroup], icons: CategoryIconLookup) -> some View {
         if groups.isEmpty {
             VStack(spacing: 8) {
                 Image(systemName: "tray")
@@ -165,13 +149,31 @@ struct TransactionListView: View {
         } else {
             LazyVStack(spacing: 16) {
                 ForEach(groups) { group in
-                    daySection(group)
+                    DaySection(group: group, icons: icons, selection: selection)
                 }
             }
         }
     }
+}
 
-    private func daySection(_ group: DayGroup) -> some View {
+/// 挂载详情弹窗。只有这里读取 `selection.transaction`。
+private struct DetailSheetHost: ViewModifier {
+    @Bindable var selection: TransactionSelection
+    let icons: CategoryIconLookup
+
+    func body(content: Content) -> some View {
+        content.sheet(item: $selection.transaction) { transaction in
+            TransactionDetailView(transaction: transaction, icons: icons)
+        }
+    }
+}
+
+private struct DaySection: View {
+    let group: DayGroup
+    let icons: CategoryIconLookup
+    let selection: TransactionSelection
+
+    var body: some View {
         VStack(spacing: 10) {
             HStack {
                 Text(DateDisplay.day(group.day))
@@ -194,18 +196,29 @@ struct TransactionListView: View {
 
             VStack(spacing: 8) {
                 ForEach(group.items) { transaction in
-                    row(for: transaction)
+                    TransactionRow(
+                        transaction: transaction,
+                        icon: icons.icon(for: transaction),
+                        selection: selection
+                    )
                 }
             }
         }
     }
+}
 
-    private func row(for transaction: LedgerTransaction) -> some View {
+/// 单行账单。独立成视图，数据不变时 SwiftUI 可跳过重绘。
+private struct TransactionRow: View {
+    let transaction: LedgerTransaction
+    let icon: String
+    let selection: TransactionSelection
+
+    var body: some View {
         Button {
-            selectedTransaction = transaction
+            selection.transaction = transaction
         } label: {
             HStack(spacing: 12) {
-                Image(systemName: iconName(for: transaction))
+                Image(systemName: icon)
                     .font(.system(size: 16, weight: .medium))
                     .foregroundStyle(transaction.type == .income ? Theme.income : Theme.primary)
                     .frame(width: 40, height: 40)
@@ -235,21 +248,9 @@ struct TransactionListView: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
             }
-            .glassCard(padding: 14, cornerRadius: 20, useMaterial: false)
+            .glassCard(padding: 14, cornerRadius: 20)
             .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
         }
         .buttonStyle(PressableButtonStyle(pressedScale: 0.99))
-    }
-
-    private func iconName(for transaction: LedgerTransaction) -> String {
-        if let category = categories.first(where: { $0.id == transaction.categoryID }) {
-            return category.icon
-        }
-        if let matched = categories.first(where: {
-            $0.name == transaction.categoryName && $0.type == transaction.type
-        }) {
-            return matched.icon
-        }
-        return "ellipsis.circle.fill"
     }
 }

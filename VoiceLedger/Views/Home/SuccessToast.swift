@@ -38,8 +38,7 @@ struct SuccessToast: View {
                 .foregroundStyle(Theme.primary)
                 .padding(.horizontal, 14)
                 .padding(.vertical, 8)
-                .background(.ultraThinMaterial, in: Capsule())
-                .overlay(Capsule().strokeBorder(.white.opacity(0.4), lineWidth: 1))
+                .background(Theme.primary.opacity(0.1), in: Capsule())
                 .buttonStyle(PressableButtonStyle())
 
             Button(action: onClose) {
@@ -50,6 +49,7 @@ struct SuccessToast: View {
             }
             .buttonStyle(PressableButtonStyle())
         }
-        .glassCard(padding: 16, cornerRadius: 22)
+        .padding(16)
+        .floatingGlass(in: RoundedRectangle(cornerRadius: 22, style: .continuous))
     }
 }

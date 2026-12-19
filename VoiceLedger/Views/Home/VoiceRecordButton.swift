@@ -1,14 +1,21 @@
 import SwiftUI
 
-/// 按住说话按钮：按下开始录音，松开结束。录音时显示声波与呼吸环。
+/// 按住说话按钮：按下开始录音，松开结束。录音时显示声波与音量光环。
+///
+/// 性能说明（iOS 26）：
+/// - 主体用 Liquid Glass，不再叠加随音量变化半径的阴影（阴影半径每帧变化需要重新离屏模糊）。
+/// - 空闲时的呼吸感改由 SF Symbol 的 `.breathe` 效果提供，只重绘图标，
+///   不再用 `repeatForever` 让整个玻璃球持续缩放、逐帧重绘。
+/// - 直接读取 `audio.levels`，音量刷新只影响本视图，不会让首页整体重算。
 struct VoiceRecordButton: View {
     let phase: HomeViewModel.Phase
-    let levels: [CGFloat]
+    let audio: AudioRecordingService
     var onPress: () -> Void
     var onRelease: () -> Void
 
     @State private var isPressing = false
-    @State private var breathing = false
+
+    private var levels: [CGFloat] { audio.levels }
 
     private var isRecording: Bool { phase == .recording }
     private var isBusy: Bool { phase == .transcribing || phase == .parsing }
@@ -18,9 +25,9 @@ struct VoiceRecordButton: View {
         levels.last ?? 0
     }
 
-    /// 未录音时保留轻微呼吸，录音时完全由音量驱动。
+    /// 录音时由音量驱动，其余时间保持静止。
     private var orbScale: CGFloat {
-        isRecording ? 1 + currentLevel * 0.06 : (breathing ? 1.015 : 1)
+        isRecording ? 1 + currentLevel * 0.06 : 1
     }
 
     private func ringScale(at index: Int) -> CGFloat {
@@ -51,34 +58,13 @@ struct VoiceRecordButton: View {
                     .stroke(Theme.primary.opacity(ringOpacity(at: index)), lineWidth: 1)
                     .frame(width: 172 + CGFloat(index) * 28, height: 172 + CGFloat(index) * 28)
                     .scaleEffect(ringScale(at: index))
-                    .animation(.easeOut(duration: 0.1), value: currentLevel)
             }
 
             Circle()
-                .fill(.ultraThinMaterial)
+                .fill(Theme.primary.opacity(isRecording ? 0.06 + Double(currentLevel) * 0.1 : 0.04))
                 .frame(width: 168, height: 168)
-                .overlay(
-                    Circle().strokeBorder(
-                        LinearGradient(
-                            colors: [.white.opacity(0.85), .white.opacity(0.12)],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        ),
-                        lineWidth: 1.5
-                    )
-                )
-                .shadow(
-                    color: Theme.primary.opacity(isRecording ? 0.16 + currentLevel * 0.35 : 0.16),
-                    radius: isRecording ? 24 + currentLevel * 26 : 24,
-                    x: 0,
-                    y: 12
-                )
+                .floatingGlass(in: Circle())
                 .scaleEffect(orbScale)
-                .animation(.easeOut(duration: 0.1), value: currentLevel)
-                .animation(
-                    .easeInOut(duration: 2.8).repeatForever(autoreverses: true),
-                    value: breathing
-                )
 
             VStack(spacing: 10) {
                 if isRecording {
@@ -87,6 +73,7 @@ struct VoiceRecordButton: View {
                     Image(systemName: "mic.fill")
                         .font(.system(size: 30, weight: .semibold))
                         .foregroundStyle(Theme.primary)
+                        .symbolEffect(.breathe, isActive: phase == .idle)
                 }
 
                 Text(label)
@@ -102,7 +89,6 @@ struct VoiceRecordButton: View {
         .opacity(isBusy ? 0.7 : 1)
         .allowsHitTesting(!isBusy)
         .gesture(pressGesture)
-        .onAppear { breathing = true }
         .accessibilityLabel("按住说话")
         .accessibilityHint("按住按钮开始录音，松开结束录音")
     }

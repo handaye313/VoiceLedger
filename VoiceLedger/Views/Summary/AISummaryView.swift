@@ -37,7 +37,8 @@ struct AISummaryView: View {
                     }
                     .padding(.horizontal, Theme.pageMargin)
                     .padding(.top, 12)
-                    .padding(.bottom, 170)
+                    // 底部留出悬浮录音按钮的高度；标签栏由系统安全区处理。
+                    .padding(.bottom, 84)
                 }
                 .onChange(of: viewModel.messages.count) { _, _ in
                     scrollToLatest(proxy: proxy)
@@ -49,7 +50,7 @@ struct AISummaryView: View {
 
             SummaryRecordButton(
                 phase: viewModel.phase,
-                levels: viewModel.audio.levels,
+                audio: viewModel.audio,
                 onPress: {
                     viewModel.startRecording(context: modelContext)
                 },
@@ -57,7 +58,7 @@ struct AISummaryView: View {
                     viewModel.finishRecording()
                 }
             )
-            .padding(.bottom, 96)
+            .padding(.bottom, 12)
         }
         .alert(alertKind == .error ? "提问失败" : "需要授权", isPresented: $isShowingAlert) {
             if alertKind == .permission {
@@ -129,7 +130,7 @@ struct AISummaryView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
-        .glassCard(useMaterial: false)
+        .glassCard()
     }
 
     private func scrollToLatest(proxy: ScrollViewProxy) {
@@ -178,7 +179,7 @@ private struct MessageBubble: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
             .padding(14)
-            .glassCard(useMaterial: false)
+            .glassCard()
         }
     }
 }

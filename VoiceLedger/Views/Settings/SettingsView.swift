@@ -21,8 +21,8 @@ struct SettingsView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
 
-    @Query(sort: \LedgerTransaction.transactionTime, order: .reverse)
-    private var transactions: [LedgerTransaction]
+    /// 只取数量，不把全部账单加载进内存，弹出设置页更快；导出时再按需查询。
+    @State private var transactionCount = 0
 
     @State private var shareItem: ShareItem?
     @State private var showClearAlert = false
@@ -66,6 +66,7 @@ struct SettingsView: View {
         }
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
+        .task { refreshCount() }
         .onChange(of: errorMessage) { _, newValue in
             guard newValue != nil else { return }
             isShowingError = true
@@ -104,7 +105,7 @@ struct SettingsView: View {
                         .font(.system(size: 12, weight: .semibold))
                         .foregroundStyle(Theme.secondaryText)
                 }
-                .glassCard(padding: 16, cornerRadius: 22, useMaterial: false)
+                .glassCard(padding: 16, cornerRadius: 22)
             }
             .buttonStyle(PressableButtonStyle(pressedScale: 0.99))
         }
@@ -120,7 +121,7 @@ struct SettingsView: View {
                         .font(.system(size: 14, weight: .medium))
                         .foregroundStyle(Theme.secondaryText)
                     Spacer()
-                    Text("\(transactions.count) 笔")
+                    Text("\(transactionCount) 笔")
                         .font(.amount(size: 14, weight: .semibold))
                         .foregroundStyle(Theme.surfaceText)
                 }
@@ -144,7 +145,7 @@ struct SettingsView: View {
                     showClearAlert = true
                 }
             }
-            .glassCard(padding: 16, cornerRadius: 22, useMaterial: false)
+            .glassCard(padding: 16, cornerRadius: 22)
         }
     }
 
@@ -167,7 +168,7 @@ struct SettingsView: View {
                     .foregroundStyle(Theme.secondaryText)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            .glassCard(padding: 16, cornerRadius: 22, useMaterial: false)
+            .glassCard(padding: 16, cornerRadius: 22)
         }
     }
 
@@ -205,8 +206,17 @@ struct SettingsView: View {
         case csv
     }
 
+    private func refreshCount() {
+        transactionCount = (try? modelContext.fetchCount(FetchDescriptor<LedgerTransaction>())) ?? 0
+    }
+
     private func export(_ format: ExportFormat) {
         do {
+            let transactions = try modelContext.fetch(
+                FetchDescriptor<LedgerTransaction>(
+                    sortBy: [SortDescriptor(\.transactionTime, order: .reverse)]
+                )
+            )
             let url: URL
             switch format {
             case .json:
@@ -223,6 +233,7 @@ struct SettingsView: View {
     private func clearAll() {
         do {
             try TransactionService.deleteAll(in: modelContext)
+            refreshCount()
         } catch {
             errorMessage = error.localizedDescription
         }

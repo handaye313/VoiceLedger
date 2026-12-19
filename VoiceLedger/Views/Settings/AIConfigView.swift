@@ -160,7 +160,7 @@ struct AIConfigView: View {
                 }
             }
         }
-        .glassCard(padding: 16, cornerRadius: 22, useMaterial: false)
+        .glassCard(padding: 16, cornerRadius: 22)
     }
 
     /// 拉取到的模型以横向滚动的胶囊展示，点击即填入模型名称。
@@ -229,7 +229,7 @@ struct AIConfigView: View {
             .foregroundStyle(Theme.secondaryText)
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .glassCard(padding: 16, cornerRadius: 20, useMaterial: false)
+            .glassCard(padding: 16, cornerRadius: 20)
     }
 
     private func fieldTitle(_ title: String) -> some View {

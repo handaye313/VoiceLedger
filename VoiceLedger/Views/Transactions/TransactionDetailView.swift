@@ -3,10 +3,11 @@ import SwiftData
 
 struct TransactionDetailView: View {
     let transaction: LedgerTransaction
+    /// 由列表传入的分类图标表：弹出时无需再查询数据库，首帧更快。
+    let icons: CategoryIconLookup
 
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
-    @Query(sort: \Category.sort) private var categories: [Category]
 
     @State private var showEdit = false
     @State private var showDeleteAlert = false
@@ -83,7 +84,7 @@ struct TransactionDetailView: View {
             }
         }
         .frame(maxWidth: .infinity)
-        .glassCard(padding: 24, cornerRadius: 26, useMaterial: false)
+        .glassCard(padding: 24, cornerRadius: 26)
     }
 
     private var infoCard: some View {
@@ -119,7 +120,7 @@ struct TransactionDetailView: View {
             divider
             infoRow("创建时间", value: DateDisplay.full(transaction.createdAt))
         }
-        .glassCard(padding: 18, cornerRadius: 22, useMaterial: false)
+        .glassCard(padding: 18, cornerRadius: 22)
     }
 
     private var divider: some View {
@@ -168,12 +169,7 @@ struct TransactionDetailView: View {
     }
 
     private var categoryIcon: String {
-        if let category = categories.first(where: { $0.id == transaction.categoryID }) {
-            return category.icon
-        }
-        return categories.first {
-            $0.name == transaction.categoryName && $0.type == transaction.type
-        }?.icon ?? "ellipsis.circle.fill"
+        icons.icon(for: transaction)
     }
 
     private func delete() {

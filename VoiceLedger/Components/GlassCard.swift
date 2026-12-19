@@ -1,53 +1,51 @@
 import SwiftUI
 
+/// 内容层玻璃卡片：半透明填充 + 渐变高光描边。
+///
+/// 性能说明（iOS 26）：
+/// - 按 Liquid Glass 的分层原则，实时模糊（Liquid Glass / 材质）只用于导航层与悬浮控件，
+///   内容卡片不做模糊——背景是静态柔和渐变，模糊与否视觉几乎一致，
+///   但每个模糊层在滚动和弹窗转场时都要逐帧重新采样背景。
+/// - 不加阴影：SwiftUI 的 `.shadow` 没有预设路径，每张卡片都要单独离屏渲染，
+///   列表滚动时是主要掉帧来源。
 private struct GlassCardModifier: ViewModifier {
     let padding: CGFloat
     let cornerRadius: CGFloat
-    /// 重复出现的小卡片（如明细列表行）传 false：用半透明填充替代实时模糊材质。
-    /// 背景本身是柔和渐变，对它再模糊视觉几乎无差别，但弹窗转场时
-    /// 每个材质层都要逐帧重新采样背景，层数过多会掉帧。
-    let useMaterial: Bool
     @Environment(\.colorScheme) private var colorScheme
 
     func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
         content
             .padding(padding)
-            .background(
-                useMaterial
-                    ? AnyShapeStyle(.ultraThinMaterial)
-                    : AnyShapeStyle(Theme.glassFill),
-                in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-            )
+            .background(Theme.glassFill, in: shape)
             .overlay(
-                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                    .strokeBorder(
-                        LinearGradient(
-                            colors: [
-                                .white.opacity(colorScheme == .dark ? 0.28 : 0.8),
-                                .white.opacity(0.04)
-                            ],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        ),
-                        lineWidth: 1
-                    )
-            )
-            .shadow(
-                color: .black.opacity(colorScheme == .dark ? 0.35 : 0.06),
-                radius: 18,
-                x: 0,
-                y: 10
+                shape.strokeBorder(
+                    LinearGradient(
+                        colors: [
+                            .white.opacity(colorScheme == .dark ? 0.28 : 0.8),
+                            .white.opacity(0.04)
+                        ],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    ),
+                    lineWidth: 1
+                )
             )
     }
 }
 
 extension View {
+    /// 内容卡片（统计卡、列表行、详情信息块等）。
     func glassCard(
         padding: CGFloat = 18,
-        cornerRadius: CGFloat = Theme.cardRadius,
-        useMaterial: Bool = true
+        cornerRadius: CGFloat = Theme.cardRadius
     ) -> some View {
-        modifier(GlassCardModifier(padding: padding, cornerRadius: cornerRadius, useMaterial: useMaterial))
+        modifier(GlassCardModifier(padding: padding, cornerRadius: cornerRadius))
+    }
+
+    /// 悬浮控件（设置按钮、录音按钮、成功提示等）使用系统 Liquid Glass。
+    func floatingGlass<S: Shape>(in shape: S, interactive: Bool = false) -> some View {
+        glassEffect(interactive ? .regular.interactive() : .regular, in: shape)
     }
 }
 

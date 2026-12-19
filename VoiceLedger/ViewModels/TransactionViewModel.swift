@@ -101,3 +101,29 @@ final class TransactionViewModel {
         return calendar.date(from: components) ?? date
     }
 }
+
+/// 分类图标查找表：每次渲染只构建一次，避免每一行都线性扫描分类数组。
+struct CategoryIconLookup {
+    static let fallback = "ellipsis.circle.fill"
+
+    private let byID: [UUID: String]
+    private let byName: [String: String]
+
+    init(_ categories: [Category]) {
+        byID = Dictionary(categories.map { ($0.id, $0.icon) }, uniquingKeysWith: { first, _ in first })
+        byName = Dictionary(
+            categories.map { (Self.key(name: $0.name, type: $0.type), $0.icon) },
+            uniquingKeysWith: { first, _ in first }
+        )
+    }
+
+    func icon(for transaction: LedgerTransaction) -> String {
+        byID[transaction.categoryID]
+            ?? byName[Self.key(name: transaction.categoryName, type: transaction.type)]
+            ?? Self.fallback
+    }
+
+    private static func key(name: String, type: TransactionType) -> String {
+        "\(type.rawValue)|\(name)"
+    }
+}

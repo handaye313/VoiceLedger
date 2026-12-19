@@ -37,7 +37,8 @@ struct HomeView: View {
                 }
                 .padding(.horizontal, Theme.pageMargin)
                 .padding(.top, 12)
-                .padding(.bottom, 140)
+                // 系统标签栏会自动加入安全区，这里只留出与内容的间距。
+                .padding(.bottom, 24)
             }
             if let success = viewModel.successInfo {
                 SuccessToast(
@@ -46,7 +47,7 @@ struct HomeView: View {
                     onClose: viewModel.dismissSuccess
                 )
                 .padding(.horizontal, Theme.pageMargin)
-                .padding(.bottom, 92)
+                .padding(.bottom, 12)
                 .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
@@ -108,9 +109,11 @@ struct HomeView: View {
 
     private var voiceSection: some View {
         VStack(spacing: 12) {
+            // 传入录音服务本身而不是 levels：音量每秒更新数十次，
+            // 只让录音按钮跟着刷新，首页统计等其余部分不重算。
             VoiceRecordButton(
                 phase: viewModel.phase,
-                levels: viewModel.audio.levels,
+                audio: viewModel.audio,
                 onPress: {
                     viewModel.startRecording(context: modelContext, categories: categories)
                 },
@@ -136,11 +139,9 @@ private struct SettingsButton: View {
                 .font(.system(size: 16, weight: .semibold))
                 .foregroundStyle(Theme.surfaceText)
                 .frame(width: 42, height: 42)
-                .background(.ultraThinMaterial, in: Circle())
-                .overlay(Circle().strokeBorder(.white.opacity(0.5), lineWidth: 1))
-                .shadow(color: .black.opacity(0.06), radius: 10, x: 0, y: 4)
+                .floatingGlass(in: Circle(), interactive: true)
         }
-        .buttonStyle(PressableButtonStyle())
+        .buttonStyle(.plain)
         .accessibilityLabel("设置")
         .sheet(isPresented: $showSettings) {
             SettingsView()

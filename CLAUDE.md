@@ -32,7 +32,7 @@ xcodebuild -project VoiceLedger.xcodeproj -scheme VoiceLedger \
 ```
 
 - 首次使用 Xcode 命令行前需同意许可：`sudo xcodebuild -license`。
-- 真机安装：在 Xcode 中打开工程，为 `VoiceLedger` target 选择个人 Team 后运行；最低 iOS 17、仅 iPhone、竖屏。
+- 真机安装：在 Xcode 中打开工程，为 `VoiceLedger` target 选择个人 Team 后运行；最低 iOS 26、仅 iPhone、竖屏；需 Xcode 26 及以上。
 - 语音识别依赖真机/模拟器麦克风权限；AI 解析需先在设置页配置兼容 OpenAI Chat Completions 的地址、Key 与模型。
 - 单元测试覆盖 AI JSON 解码、AI 结果校验、统计聚合、金额格式化与明细筛选等纯逻辑，不覆盖录音与网络。
 
@@ -47,8 +47,8 @@ xcodebuild -project VoiceLedger.xcodeproj -scheme VoiceLedger \
 
 ## 目标架构（来自 PRD 第十章）
 
-- Swift + SwiftUI，最低 iOS 17，仅 iPhone；本地优先，无自建后端、无云同步。
-- 持久化使用 **SwiftData**；语音用 AVFoundation + Apple Speech Framework；AI 请求用 URLSession 直连兼容 OpenAI Chat Completions 格式的接口；API Key 存 iOS Keychain，不落库。
+- Swift + SwiftUI，最低 iOS 26，仅 iPhone；本地优先，无自建后端、无云同步。
+- 持久化使用 **SwiftData**；语音用 AVFoundation 录音 + Speech 框架的 **SpeechAnalyzer**（`SpeechTranscriber`，不支持时退回 `DictationTranscriber`，全程设备端识别，中文模型经 `AssetInventory` 按需下载）；AI 请求用 URLSession 直连兼容 OpenAI Chat Completions 格式的接口；API Key 存 iOS Keychain，不落库。
 - 分层：MVVM + Service。UI 不直接请求 AI；录音、语音识别、AI 解析、账单写入各自独立封装；所有账单写入统一走 `TransactionService`。
 - 计划目录：`App/ Models/ Views/{Home,Transactions,Settings}/ ViewModels/ Services/ Persistence/ Components/ Resources/`（详见 PRD 10.2）。
 

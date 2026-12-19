@@ -305,7 +305,7 @@ V1.0 仅包含两个 Tab。
 
 ## 5.2 语音识别
 
-优先使用 Apple 原生 Speech Framework。
+优先使用 Apple 原生 Speech Framework 的 SpeechAnalyzer（iOS 26+，设备端识别）。
 
 技术建议：
 
@@ -710,10 +710,10 @@ SUM(amount) WHERE type = expense
 |---|---|
 | 开发语言 | Swift |
 | UI 框架 | SwiftUI |
-| 最低系统版本 | iOS 17+ |
+| 最低系统版本 | iOS 26+ |
 | 本地数据库 | SwiftData |
 | 语音录音 | AVFoundation |
-| 语音识别 | Apple Speech Framework |
+| 语音识别 | Apple Speech Framework（SpeechAnalyzer） |
 | AI 请求 | URLSession |
 | 数据安全 | Keychain |
 | 动画 | SwiftUI Animation |
@@ -901,7 +901,7 @@ AI 结构化解析
 - 适配不同屏幕尺寸。
 - 适配刘海屏和灵动岛。
 - 适配深色模式。
-- 适配 iOS 17 及以上版本。
+- 适配 iOS 26 及以上版本。
 
 ---
 

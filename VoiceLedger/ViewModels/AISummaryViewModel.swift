@@ -39,6 +39,8 @@ final class AISummaryViewModel {
         Task {
             _ = await AudioRecordingService.requestPermission()
             _ = await SpeechRecognitionService.requestPermission()
+            // 中文识别模型首次需要下载，提前在后台准备好。
+            await SpeechRecognitionService.prepareModel()
         }
     }
 

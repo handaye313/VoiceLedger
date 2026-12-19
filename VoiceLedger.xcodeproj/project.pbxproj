@@ -13,6 +13,7 @@
 		0F2F6561BAE5F0FBCF25D169 /* LocationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FB553789A60F5A5CD34FBEB /* LocationTests.swift */; };
 		128166B419618BAF51DBBD4D /* AudioRecordingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAE90CE862926F16BE72C9CE /* AudioRecordingService.swift */; };
 		168D5EDF6F02FAE537748C46 /* AISummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D36E8A03F171910D1F072E41 /* AISummaryView.swift */; };
+		1FC2E9FB39A862514D26E1CB /* AudioBufferConverterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 593105B0D57794B2C2DF5C4C /* AudioBufferConverterTests.swift */; };
 		23A3200D6FE4D31BEB1F08AD /* TransactionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3415BEB31C74A5224F1A485 /* TransactionService.swift */; };
 		29BF716464ABBB580CD4F869 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2ECB273E158F6FA35F141892 /* Assets.xcassets */; };
 		306F0CFF2F71C4AD1762C238 /* TransactionDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73323525B12CAE417B16EDF3 /* TransactionDetailView.swift */; };
@@ -74,7 +75,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		0085DC184E401FBEA4E24CE6 /* VoiceLedger.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VoiceLedger.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0085DC184E401FBEA4E24CE6 /* VoiceLedger.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = VoiceLedger.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		0359506793CC49284BBBEEA6 /* StatisticsServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsServiceTests.swift; sourceTree = "<group>"; };
 		06B1D8B1C8241C5E2F8CF2BE /* SuccessToast.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuccessToast.swift; sourceTree = "<group>"; };
 		0D536958DC9D0230C879A830 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
@@ -90,6 +91,7 @@
 		4336F7CA02D66FEF92C4380A /* StatisticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsView.swift; sourceTree = "<group>"; };
 		4ADFD1278BFE2E472AE4FAAA /* SpeechRecognitionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechRecognitionService.swift; sourceTree = "<group>"; };
 		4E646F9FB88DA7D00E59B44C /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		593105B0D57794B2C2DF5C4C /* AudioBufferConverterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioBufferConverterTests.swift; sourceTree = "<group>"; };
 		5DB3A6ADA61E7C77507E62B3 /* KeychainManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainManager.swift; sourceTree = "<group>"; };
 		5FB553789A60F5A5CD34FBEB /* LocationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationTests.swift; sourceTree = "<group>"; };
 		642B5B7122C80B885B4418FA /* VoiceRecordButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceRecordButton.swift; sourceTree = "<group>"; };
@@ -212,6 +214,7 @@
 			children = (
 				C56649D2231DDDC2BFF83B74 /* AIResponseDecodingTests.swift */,
 				C79F6CED854C21B8A547543A /* AIValidatorTests.swift */,
+				593105B0D57794B2C2DF5C4C /* AudioBufferConverterTests.swift */,
 				E4E5D0C6DDB94870ABD0D684 /* AudioLevelTests.swift */,
 				958622D3CBF4ECB3B59345F8 /* HomeViewModelErrorTests.swift */,
 				5FB553789A60F5A5CD34FBEB /* LocationTests.swift */,
@@ -374,6 +377,7 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					A9F29491A16B9ACCF28185C1 = {
+						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 					EB4B86D958CA6497ABD3C527 = {
@@ -420,6 +424,7 @@
 			files = (
 				06379E58B958E4B41B15437C /* AIResponseDecodingTests.swift in Sources */,
 				9AC1E620C9593714D512B8EB /* AIValidatorTests.swift in Sources */,
+				1FC2E9FB39A862514D26E1CB /* AudioBufferConverterTests.swift in Sources */,
 				AE7F3A67BB80F9E9871D49F8 /* AudioLevelTests.swift in Sources */,
 				8E3FD98ACCB729F557152466 /* HomeViewModelErrorTests.swift in Sources */,
 				0F2F6561BAE5F0FBCF25D169 /* LocationTests.swift in Sources */,
@@ -545,7 +550,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -622,7 +627,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -640,7 +645,6 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = LNHS8NK7JF;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = VoiceLedger/Resources/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -660,7 +664,6 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = LNHS8NK7JF;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = VoiceLedger/Resources/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
